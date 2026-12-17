@@ -1,23 +1,36 @@
-# OS_VME_13 — Mô phỏng thay thế trang
+# OS_VME_13 — Page Replacement Simulator
 
-Nhóm so sánh bốn thuật toán trên cùng chuỗi tham chiếu. Mỗi bước hiển thị các frame, Hit hoặc Fault và trang bị thay nếu có.
+This project compares four page replacement algorithms using the same page reference string. Each step shows the contents of every frame, whether the access was a hit or a fault, and which page was evicted, if any.
 
-| Thành viên | Nhánh | Thuật toán | Tệp phụ trách | Issues |
+## Team assignments
+
+| Member | Branch | Algorithm | Assigned files | Issues |
 |---|---|---|---|---|
-| Sang | sang-fifo | FIFO | fifo.js, input.js, test-fifo.js, index.html | #10 #11 #12 |
-| Huy | huy-lru | LRU | lru.js, frames.js, test-lru.js | #1 #2 #3 |
-| Dũng | dung-opt | OPT | opt.js, stats.js, test-opt.js | #4 #5 #6 |
-| Tài | tai-second-chance | Second-Chance | second-chance.js, comparison.js, test-clock.js | #7 #8 #9 |
+| Sang | sang-fifo | FIFO | fifo.js, input.js, test-fifo.js, index.html | [#10](https://github.com/lephuocsang694-sys/OS_VME_13/issues/10), [#11](https://github.com/lephuocsang694-sys/OS_VME_13/issues/11), [#12](https://github.com/lephuocsang694-sys/OS_VME_13/issues/12) |
+| Huy | huy-lru | LRU | lru.js, frames.js, test-lru.js | [#1](https://github.com/lephuocsang694-sys/OS_VME_13/issues/1), [#2](https://github.com/lephuocsang694-sys/OS_VME_13/issues/2), [#3](https://github.com/lephuocsang694-sys/OS_VME_13/issues/3) |
+| Dũng | dung-opt | OPT | opt.js, stats.js, test-opt.js | [#4](https://github.com/lephuocsang694-sys/OS_VME_13/issues/4), [#5](https://github.com/lephuocsang694-sys/OS_VME_13/issues/5), [#6](https://github.com/lephuocsang694-sys/OS_VME_13/issues/6) |
+| Tài | tai-second-chance | Second-Chance | second-chance.js, comparison.js, test-clock.js | [#7](https://github.com/lephuocsang694-sys/OS_VME_13/issues/7), [#8](https://github.com/lephuocsang694-sys/OS_VME_13/issues/8), [#9](https://github.com/lephuocsang694-sys/OS_VME_13/issues/9) |
 
-## Quy trình
+The table lists planned files. Each team member commits their own work using their own GitHub account.
 
-1. Dùng tài khoản của mình. Chạy git fetch origin và git switch tên-nhánh tương ứng.
-2. Chỉ dùng git add với tệp đã làm. Kiểm tra git diff --cached trước khi commit. Ghi mã Issue trong commit và push lên nhánh của mình.
-3. Cập nhật Pull Request về main với kết quả kiểm thử. Nếu đã có PR đang mở, các commit mới trên cùng nhánh tự được thêm vào PR đó.
-4. Rà soát thay đổi và kiểm thử trước khi gộp. Giữ nhánh để dùng cho lần tiếp theo.
+## Development workflow
 
-## Kiểm thử chung
+1. Run `git fetch origin`, then switch to your assigned branch. For example, Huy runs `git switch huy-lru`.
+2. Stage only the files you worked on with `git add <file>`. Review the staged changes with `git diff --cached`.
+3. Include the relevant issue number in your commit message and push to your branch. New commits automatically appear in the open pull request for that branch.
+4. Add test results to the pull request targeting `main`. Ask a teammate to review the changes before merging. Keep your branch for future work.
 
-Chuỗi 7 0 1 2 0 3 0 4 2 3 0 3 2 với 3 frame trống cho số lỗi dự kiến FIFO 10, LRU 9, OPT 7, Second-Chance 9. Trang bị thay để trống khi Hit hoặc nạp vào frame trống.
+## Shared test case
 
-Các tệp mã nguồn trong bảng là kế hoạch phân công. Mỗi người tự commit phần đã thực hiện.
+Start with three empty frames and use this page reference string:
+
+`7 0 1 2 0 3 0 4 2 3 0 3 2`
+
+| Algorithm | Expected page faults | Expected page hits |
+|---|---:|---:|
+| FIFO | 10 | 3 |
+| LRU | 9 | 4 |
+| OPT | 7 | 6 |
+| Second-Chance | 9 | 4 |
+
+Leave the victim page field blank on a hit or when loading a page into an empty frame. Each algorithm should record 13 accesses in total.
