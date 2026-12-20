@@ -2,9 +2,23 @@
 
 Branch `sang-fifo` · PR #13 · Issues #10, #11, #12
 
+## Assigned files
+
+`fifo.py`, `models.py`, `simulator.py`, `main.py`, `test_simulator.py`
+
 Sang maintains FIFO, input validation, the simulator entry points and the shared test suite.
 The integration branch includes unchanged Python policies from Huy (LRU, #16),
 Dũng (OPT, #15) and Tài (Second-Chance, #14).
+
+## Checklist
+
+- [x] Commit the assigned Python files to `sang-fifo` using Sang’s GitHub account.
+- [x] Validate input and confirm that FIFO hits preserve eviction order.
+- [x] Integrate all four policies and run the full suite (11 tests passed).
+- [x] Record the Belady input and expected versus actual results in PR #13.
+- [x] Check the changed files and request a review from Dũng (@dunglv701496).
+
+Wait for a teammate to review the changes before merging.
 
 ## Reproduce the checks
 
