@@ -1,7 +1,7 @@
 """Shared data models for OS_VME_13 (Python 3.7+, standard library only).
 
 Run python models.py to print example inputs and results as JSON.
-The wire format matches simulate(pages, count, policy) in simulator.js.
+The simulator returns the same fields as the recorded examples.
 Slots and clock pointers are zero-based. None means empty, never page 0.
 """
 from dataclasses import asdict, dataclass
@@ -10,7 +10,7 @@ import json
 import re
 
 POLICIES = ("FIFO", "LRU", "OPT", "Second-Chance")
-MAX_PAGE = 2**53 - 1  # Number.MAX_SAFE_INTEGER in JavaScript
+MAX_PAGE = 2**53 - 1  # Shared input limit
 
 
 def _integer(value, low, high, name):
