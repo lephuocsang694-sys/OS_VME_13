@@ -1,6 +1,6 @@
 import unittest
 from itertools import product
-from models import POLICIES, SAMPLE_INPUTS, SimulationInput, sample_result
+from models import MAX_PAGE, POLICIES, SAMPLE_INPUTS, SimulationInput, sample_result
 from simulator import compare, simulate
 from main import rows
 
@@ -14,6 +14,31 @@ class Tests(unittest.TestCase):
     def test_belady(self):
         seq = "1 2 3 4 1 2 5 1 2 3 4 5"
         self.assertEqual([compare(seq,n)["FIFO"].faults for n in (3,4)], [9,10])
+
+    def test_invalid_reference_strings(self):
+        for raw in ("", "  ", "1,,2", "1, ,2", ",1", "1,", "1 -2", "1.5",
+                    "0 x", "1;2", str(MAX_PAGE + 1), "1 " * 501):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                SimulationInput.parse(raw, 3, "FIFO")
+
+    def test_frame_boundaries(self):
+        for count in (-1, 0, 51, 1.5, True, "3"):
+            with self.subTest(count=count), self.assertRaises(ValueError):
+                SimulationInput.parse("0 1", count, "FIFO")
+        for count in (1, 50):
+            request = SimulationInput.parse("0, 1  2", count, "FIFO")
+            self.assertEqual(request.pages, (0, 1, 2))
+            self.assertEqual(len(simulate(request).steps[-1].frames), count)
+
+    def test_fifo_hits_preserve_eviction_order(self):
+        result = compare("1 2 3 1 2 4 3 5 6", 3)["FIFO"]
+        self.assertEqual([s.victim for s in result.steps if s.victim is not None],
+                         [1, 2, 3])
+        for i in (3, 4, 6):
+            step = result.steps[i]
+            self.assertTrue(step.hit)
+            self.assertIsNone(step.victim)
+            self.assertEqual(step.frames, result.steps[i - 1].frames)
 
     def test_recent_hit(self):
         result = compare("1,2,1,3",2)

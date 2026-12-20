@@ -1,15 +1,25 @@
-# FIFO — Sang
+# FIFO and Python integration
 
-Nhánh **sang-fifo** → main. Công việc liên quan #10 #11 #12.
+Branch `sang-fifo` · PR #13 · Issues #10, #11, #12
 
-## Tệp phụ trách
+Sang maintains FIFO, input validation, the simulator entry points and the shared test suite.
+The integration branch includes unchanged Python policies from Huy (LRU, #16),
+Dũng (OPT, #15) and Tài (Second-Chance, #14).
 
-fifo.js, input.js, test-fifo.js, index.html
+## Reproduce the checks
 
-## Kiểm thử cần thực hiện
+Run from the repository root with Python 3.10 or later.
 
-Kiểm tra đầu vào, hàng đợi FIFO và tích hợp. Chuỗi 1 2 3 4 1 2 5 1 2 3 4 5 cho 9 lỗi với 3 frame và 10 lỗi với 4 frame.
+```sh
+python -m unittest -v
+python main.py --cli
+python main.py --cli --frames 3 --pages "1 2 3 4 1 2 5 1 2 3 4 5"
+python main.py --cli --frames 4 --pages "1 2 3 4 1 2 5 1 2 3 4 5"
+```
 
-- [ ] Commit các tệp đã làm bằng tài khoản cá nhân trên nhánh sang-fifo.
-- [ ] Ghi đầu vào, kết quả dự kiến và kết quả thực tế vào PR.
-- [ ] Kiểm tra danh sách Files changed và nhờ một bạn khác review trước khi gộp.
+- Reject invalid page strings, negative pages and frame counts outside 1–50.
+- A FIFO hit leaves the frame order and the next eviction unchanged.
+- For the default input, FIFO, LRU, OPT and Second-Chance should produce 10, 9, 7 and 9 faults respectively.
+- For the last two commands, FIFO should produce 9 faults with three frames and 10 with four. This demonstrates Belady’s anomaly.
+
+Use `python main.py` with Tkinter for the desktop view. Run the tests and obtain a teammate review before merging.
