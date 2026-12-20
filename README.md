@@ -6,12 +6,20 @@ This project compares four page replacement algorithms using the same page refer
 
 | Member | Branch | Algorithm | Assigned files | Issues |
 |---|---|---|---|---|
-| Sang | sang-fifo | FIFO | fifo.js, input.js, test-fifo.js, index.html | [#10](https://github.com/lephuocsang694-sys/OS_VME_13/issues/10), [#11](https://github.com/lephuocsang694-sys/OS_VME_13/issues/11), [#12](https://github.com/lephuocsang694-sys/OS_VME_13/issues/12) |
-| Huy | huy-lru | LRU | lru.js, frames.js, test-lru.js | [#1](https://github.com/lephuocsang694-sys/OS_VME_13/issues/1), [#2](https://github.com/lephuocsang694-sys/OS_VME_13/issues/2), [#3](https://github.com/lephuocsang694-sys/OS_VME_13/issues/3) |
-| Dũng | dung-opt | OPT | opt.js, stats.js, test-opt.js | [#4](https://github.com/lephuocsang694-sys/OS_VME_13/issues/4), [#5](https://github.com/lephuocsang694-sys/OS_VME_13/issues/5), [#6](https://github.com/lephuocsang694-sys/OS_VME_13/issues/6) |
-| Tài | tai-second-chance | Second-Chance | second-chance.js, comparison.js, test-clock.js | [#7](https://github.com/lephuocsang694-sys/OS_VME_13/issues/7), [#8](https://github.com/lephuocsang694-sys/OS_VME_13/issues/8), [#9](https://github.com/lephuocsang694-sys/OS_VME_13/issues/9) |
+| Sang | sang-fifo | FIFO | `fifo.py`, `main.py` | [#10](https://github.com/lephuocsang694-sys/OS_VME_13/issues/10), [#11](https://github.com/lephuocsang694-sys/OS_VME_13/issues/11), [#12](https://github.com/lephuocsang694-sys/OS_VME_13/issues/12) |
+| Huy | huy-lru | LRU | `lru.py` | [#1](https://github.com/lephuocsang694-sys/OS_VME_13/issues/1), [#2](https://github.com/lephuocsang694-sys/OS_VME_13/issues/2), [#3](https://github.com/lephuocsang694-sys/OS_VME_13/issues/3) |
+| Dũng | dung-opt | OPT | `opt.py` | [#4](https://github.com/lephuocsang694-sys/OS_VME_13/issues/4), [#5](https://github.com/lephuocsang694-sys/OS_VME_13/issues/5), [#6](https://github.com/lephuocsang694-sys/OS_VME_13/issues/6) |
+| Tài | tai-second-chance | Second-Chance | `second_chance.py` | [#7](https://github.com/lephuocsang694-sys/OS_VME_13/issues/7), [#8](https://github.com/lephuocsang694-sys/OS_VME_13/issues/8), [#9](https://github.com/lephuocsang694-sys/OS_VME_13/issues/9) |
 
-The table lists planned files. Each team member commits their own work using their own GitHub account.
+Each member uses their own GitHub account to commit changes to their assigned branch.
+
+### Shared Python files
+
+All four members review the shared files on [sang-fifo](https://github.com/lephuocsang694-sys/OS_VME_13/tree/sang-fifo).
+
+- `models.py` defines simulation inputs, frame snapshots and results.
+- `simulator.py` runs the four policies and records each access.
+- `test_simulator.py` checks policy behavior and expected results.
 
 ## Development workflow
 
